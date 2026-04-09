@@ -1,0 +1,243 @@
+/* Reset default margins and set box-sizing for easier layout */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Body background - dark blueish theme */
+body {
+    background: #1a2a3a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Main game container - rounded green card */
+#game {
+    background: #2c3e2f;
+    border-radius: 30px;
+    padding: 25px;
+    max-width: 1100px;
+    width: 100%;
+    box-shadow: 0 5px 15px black;
+}
+
+/* Both screens share text alignment */
+#selectScreen, #battleScreen {
+    text-align: center;
+}
+
+/* Title styling */
+h1 {
+    color: #ffd966;
+    margin-bottom: 5px;
+}
+
+/* Subtitle under the title */
+.subtitle {
+    color: #ffdd99;
+    font-style: italic;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+}
+
+/* Pokemon selection cards */
+.pokemon-card {
+    background: #3e2a1f;
+    display: inline-block;
+    margin: 10px;
+    padding: 15px;
+    border-radius: 30px;
+    cursor: pointer;
+    width: 180px;
+    border: 2px solid #b87c4a;
+}
+
+/* Highlight the selected cards */
+.pokemon-card.selected {
+    border: 4px solid gold;
+    background: #5e3e28;
+}
+
+/* Pokemon images inside cards */
+.pokemon-card img {
+    width: 100px;
+    height: 100px;
+}
+
+.pokemon-card h3 {
+    color: #ffdd99;
+}
+
+.pokemon-card p {
+    color: #ffffff;
+}
+
+/* General button styling */
+button {
+    background: #e67e22;
+    border: none;
+    padding: 10px 25px;
+    font-size: 1.2rem;
+    border-radius: 40px;
+    cursor: pointer;
+    margin: 10px;
+    color: white;
+    font-weight: bold;
+}
+
+/* Press effect */
+button:active {
+    transform: translateY(2px);
+}
+
+/* Start button special style */
+#startBtn {
+    background: #ff8c42;
+    font-size: 1.3rem;
+    padding: 12px 35px;
+}
+
+/* VS area: flex row with player and opponent */
+#vsArea {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin: 20px 0;
+}
+
+/* Cards for player and opponent */
+#playerArea, #opponentArea {
+    background: #2b2b2b;
+    padding: 20px;
+    border-radius: 50px;
+    width: 250px;
+}
+
+/* Pokemon images inside battle area */
+#playerArea img, #opponentArea img {
+    width: 130px;
+    height: 130px;
+}
+
+/* HP bar container */
+.hpBar {
+    background: #4a2a1a;
+    height: 15px;
+    border-radius: 20px;
+    margin: 10px 0;
+    overflow: hidden;
+}
+
+/* Filled part of HP bar - green */
+#playerHpFill, #oppHpFill {
+    background: #3cb043;
+    width: 100%;
+    height: 100%;
+    transition: width 0.2s;
+}
+
+/* VS icon styling */
+#vsIcon {
+    font-size: 2.5rem;
+    background: #c49a6c;
+    padding: 15px;
+    border-radius: 60px;
+    font-weight: bold;
+}
+
+/* Team badges container */
+#teamList {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+/* Individual team badge */
+.team-badge {
+    background: #3a3a3a;
+    border-radius: 50px;
+    padding: 8px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    border: 1px solid #b87c4a;
+}
+
+/* Active badge (currently fighting) */
+.team-badge.active {
+    border: 3px solid gold;
+    background: #5e4a38;
+}
+
+/* Fainted badge - grayed out */
+.team-badge.fainted {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.team-badge img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+}
+
+.team-badge div {
+    color: #ffffff;
+}
+
+/* Action buttons - make them a bit bigger */
+#actions button {
+    min-width: 140px;
+    white-space: normal;
+    line-height: 1.2;
+}
+
+/* Battle log area - dark background, white text */
+#log {
+    background: #1e1e1e;
+    height: 150px;
+    overflow-y: auto;
+    text-align: left;
+    padding: 10px;
+    margin-top: 15px;
+    color: #ffffff;
+    border-radius: 20px;
+    font-family: monospace;
+}
+
+/* Switch prompt message */
+#switchMsg {
+    background: #ffaa66;
+    padding: 8px;
+    border-radius: 30px;
+    margin: 10px;
+    font-weight: bold;
+    color: #1f1a0c;
+}
+
+/* Bottom note */
+#note {
+    margin-top: 10px;
+    font-size: 0.8rem;
+    color: #ffffff;
+}
+
+/* HP text inside battle cards */
+#playerArea p, #opponentArea p {
+    color: #ffffff;
+    background: none;
+}
+
+/* Battle info text */
+#battleInfo span, #battleInfo button {
+    color: white;
+}

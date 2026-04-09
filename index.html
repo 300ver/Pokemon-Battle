@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pokemon Battle Game</title>
+    <link rel="stylesheet" href="alpha.css">
+</head>
+<body>
+    <div id="game">
+        <!-- ========== TEAM SELECTION SCREEN ========== -->
+        <div id="selectScreen">
+            <h1>🏆 POKÉMON CHAMPIONSHIP BATTLE 🏆</h1>
+            <p class="subtitle">"Assemble your ultimate trio, conquer three rival teams, and claim eternal glory. New champions rise again!"</p>
+            <!-- Container where Pokemon cards will be displayed dynamically -->
+            <div id="pokemonOptions"></div>
+            <!-- Button to start the championship after selecting 3 Pokemon -->
+            <button id="startBtn"> ENTER THE ARENA </button>
+            <p style="margin-top: 15px;">▼ select exactly 3 to form your dream team ▼</p>
+        </div>
+
+        <!-- ========== BATTLE SCREEN (hidden initially) ========== -->
+        <div id="battleScreen" style="display:none;">
+            <!-- Top bar: shows battle number, stage (Qualifier/Semi-Final/Final), reset button -->
+            <div id="battleInfo">
+                <span id="battleNum">Battle 1/3</span>
+                <span id="stageLabel">Qualifier</span>
+                <button id="resetBtn">⟳ RESTART</button>
+            </div>
+
+            <!-- VS area: player's active Pokemon vs opponent's active Pokemon -->
+            <div id="vsArea">
+                <div id="playerArea">
+                    <h3 id="playerName">-</h3>
+                    <img id="playerImg" src="" alt="pokemon">
+                    <div class="hpBar"><div id="playerHpFill"></div></div>
+                    <p>❤️ <span id="playerHp">0</span> / <span id="playerMaxHp">0</span> HP</p>
+                </div>
+                <div id="vsIcon">VS</div>
+                <div id="opponentArea">
+                    <h3 id="oppName">-</h3>
+                    <img id="oppImg" src="" alt="opponent">
+                    <div class="hpBar"><div id="oppHpFill"></div></div>
+                    <p>❤️ <span id="oppHp">0</span> / <span id="oppMaxHp">0</span> HP</p>
+                </div>
+            </div>
+
+            <!-- Team badges: shows all 3 player Pokemon, allows switching after a faint -->
+            <div id="teamList"></div>
+            <!-- Message shown when a Pokemon faints and player must choose next -->
+            <div id="switchMsg" style="display:none;">⚠️ YOUR POKÉMON FAINTED! Click on one of your remaining champions above to continue the fight.</div>
+
+            <!-- Action buttons: attacks and heal -->
+            <div id="actions">
+                <button id="atk1">Attack 1</button>
+                <button id="atk2">Attack 2</button>
+                <button id="atk3">Attack 3</button>
+                <button id="healBtn">💚 HEAL<br><small>restores up to 30 HP</small></button>
+            </div>
+
+            <!-- Battle log: displays all battle messages -->
+            <div id="log"></div>
+            <!-- Note with game rules -->
+            <p id="note">20% dodge chance | You cannot manually switch Pokémon. Fight until faint, then choose your next champion. </p>
+        </div>
+    </div>
+
+    <script src="alpha.js"></script>
+</body>
+</html>
